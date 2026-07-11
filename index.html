@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleepcraft · записи</title>
+    <style>
+        /* Сброс и база — минимум */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #050505;
+            font-family: 'Times New Roman', 'Georgia', serif;
+            padding: 20px;
+        }
+
+        /* 
+            Главный контейнер — только виньетка.
+            Глубокое затемнение по краям с центром.
+        */
+        .vignette {
+            width: 100%;
+            max-width: 1100px;
+            min-height: 85vh;
+            background: #111111;
+            border-radius: 40px;
+            box-shadow: 
+                0 0 120px 60px rgba(0, 0, 0, 0.95),
+                0 0 200px 100px rgba(0, 0, 0, 0.9),
+                inset 0 0 150px 70px rgba(0, 0, 0, 0.85),
+                inset 0 0 300px 120px rgba(0, 0, 0, 0.7);
+            
+            background-image: radial-gradient(circle at center, #1a1a1a 0%, #111111 70%, #0a0a0a 100%);
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 
+            Текстовая область — обычный текст, без разделений.
+            Просто сплошной поток записей.
+        */
+        .text-area {
+            max-width: 800px;
+            width: 100%;
+            padding: 50px 40px;
+            background: transparent;
+            color: #d6cec0;
+            text-shadow: 0 0 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 0, 0, 0.7);
+            font-weight: 300;
+            letter-spacing: 0.03em;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            text-align: left;
+        }
+
+        .text-area .header {
+            font-size: 1.6rem;
+            text-align: center;
+            letter-spacing: 0.1em;
+            color: #ece6d8;
+            margin-bottom: 1.8rem;
+            border-bottom: 1px solid rgba(180, 160, 140, 0.1);
+            padding-bottom: 0.8rem;
+        }
+
+        .text-area .header span {
+            display: block;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            opacity: 0.5;
+            margin-top: 0.2rem;
+        }
+
+        .text-area p {
+            margin-bottom: 1rem;
+            text-indent: 1.5em;
+        }
+
+        .text-area .list-inline {
+            display: inline;
+            color: #c8bca8;
+        }
+
+        .text-area .list-inline .name {
+            display: inline-block;
+            margin-right: 0.3rem;
+        }
+
+        .text-area .list-inline .name::after {
+            content: " · ";
+            opacity: 0.3;
+        }
+
+        .text-area .list-inline .name:last-child::after {
+            content: "";
+        }
+
+        .text-area .sign {
+            margin-top: 2rem;
+            text-align: right;
+            font-size: 0.95rem;
+            letter-spacing: 0.1em;
+            opacity: 0.5;
+            border-top: 1px solid rgba(180, 160, 140, 0.06);
+            padding-top: 1.2rem;
+            font-style: italic;
+        }
+
+        /* 
+            Стиль для перевёрнутой строки в конце.
+            Полупрозрачная, почти незаметная, но при желании можно скопировать.
+        */
+        .text-area .reverse-message {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 0.05em;
+            opacity: 0.15;
+            color: #8a7a6a;
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+            border-top: 1px solid rgba(180, 160, 140, 0.04);
+            padding-top: 1.2rem;
+            transition: opacity 0.3s ease;
+            cursor: default;
+            user-select: all;
+        }
+
+        .text-area .reverse-message:hover {
+            opacity: 0.35;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .vignette {
+                border-radius: 24px;
+                min-height: 70vh;
+                box-shadow: 
+                    0 0 80px 40px rgba(0, 0, 0, 0.95),
+                    0 0 150px 70px rgba(0, 0, 0, 0.9),
+                    inset 0 0 100px 50px rgba(0, 0, 0, 0.85),
+                    inset 0 0 200px 80px rgba(0, 0, 0, 0.7);
+            }
+            .text-area {
+                padding: 30px 20px;
+                font-size: 0.95rem;
+            }
+            .text-area .header {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .vignette {
+                border-radius: 16px;
+                min-height: 60vh;
+                box-shadow: 
+                    0 0 50px 30px rgba(0, 0, 0, 0.95),
+                    inset 0 0 80px 40px rgba(0, 0, 0, 0.9),
+                    inset 0 0 150px 60px rgba(0, 0, 0, 0.7);
+            }
+            .text-area {
+                padding: 20px 14px;
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+            .text-area .header {
+                font-size: 1.1rem;
+            }
+            .text-area p {
+                text-indent: 1em;
+            }
+            .text-area .reverse-message {
+                font-size: 0.55rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="vignette">
+        <div class="text-area">
+            <!-- 
+                ★ ТЕКСТ — СПЛОШНОЙ, БЕЗ РАЗДЕЛЕНИЙ ★
+                Просто записи, как обычный дневник.
+            -->
+            <div class="header">
+                sleepcraft.ru
+                <span>document 2025.08.29</span>
+            </div>
+
+            <p>
+                Глава I. Империя света это Империя Тьмы? Да. Культисты так-же причастны к этим событиям, Tomon_one iluaxs martan6 Artyr6532 Sapfee скорее всего и есть эти культисты, но на счёт martan6 я не уверен. Недавно их разоблачил Stere0__, но Tomon_one сказал что с одним он не угадал. Кто же он? Думаю либо как раз martan6/Sapfee. Не знаю...
+            </p>
+
+            <p>
+                Глава II. Как же так sewee333, тебе же ssshadek выдал опку чтобы жителей починить, а ты начал использовать эту возможность как использовать команды которые тебе нельзя было использовать, как просмотры инвентарей, креатив, флай. Ну как так то? Ещё и сидом мира с TenFar пользуются для своей пользы. А вообще я не знаю зачем ему опка для починки жителей, но, это уже не мое дело...
+            </p>
+
+            <p>
+                Глава III. Пишу это уже намного позже чем прошлую главу. Какие намерения у Olde2311? Сначало он гриферит с аккаунта своего друга, а потом становиться президентом, и делает не очень хорошие вещи. Зачем ему красть из казны АРы? Для своей же выгоды, но я думаю он знает что его за такое могут забанить. Так-же Olde2311 проявляет негатив среди игроков, тут уже немного непонятно, для чего он распускает неправдивые слухи про игроков, и потом начинает обворовывать базы? Видимо, от бана ему уже не убежать, но кто знает кто его еще раз будет защищать...
+            </p>
+
+            <p>
+                Глава IV. Для чего Stere0__ ввёл эти глупые правила спавна? За сломанный или поставленный блок на спавне, тебе дают штрафы. Мне кажется что Stere0__ специально это ввёл, что-бы заработать АРов себе, или в казну, ведь штрафы он выписывал очень много, мне в том числе... До этого же жили как то нормально.
+            </p>
+
+            <p>
+                Глава V. Хотят сделать вайп, не думаю что это хорошая идея, но а что поделать, если онлайн маленький? Ну раз вайп, значит вайп... Я подсчитал итоги, кто был забанен за этот сезон.
+                <span class="list-inline">
+                    <span class="name">alesha3000</span>
+                    <span class="name">5Drakon51</span>
+                    <span class="name">feyzik</span>
+                    <span class="name">Tomon_one</span>
+                    <span class="name">martan6</span>
+                    <span class="name">Raedik_15</span>
+                    <span class="name">SatiricCape3823</span>
+                    <span class="name">lolponi123</span>
+                    <span class="name">TenFar</span>
+                </span>
+            </p>
+
+            <p>
+                Глава VI. Что с ssshadek? Он стал каким то злым по отношению к игрокам что-ли... Не буду выкладывать этот документ в сеть...
+            </p>
+
+            <div class="sign">
+                окончание документа · 12.18.2025
+            </div>
+
+            <!-- 
+                ★ ПЕРЕВЁРНУТАЯ СТРОКА ★
+                erahs=erutaef?o6ScULMXjoU/strohs/moc.ebutuoy//:sptth
+                Если развернуть, получится: https://youtube.com/shorts/UojXMLUcS6o?feature=share
+                (новая ссылка на YouTube Shorts)
+            -->
+            <div class="reverse-message">
+                erahs=erutaef?o6ScULMXjoU/strohs/moc.ebutuoy//:sptth
+            </div>
+        </div>
+    </div>
+</body>
+</html>
